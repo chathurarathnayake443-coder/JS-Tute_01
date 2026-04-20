@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Forum&family=Outfit:wght@100..900&family=Ovo&family=Petit+Formal+Script&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+
+    <style>
+        section{
+            height: 90%;
+            width: 40%;
+            background: linear-gradient(black,gray);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            margin: auto;
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            border: 5px solid rgba(204, 204, 204, 0.5);
+            box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+        }
+        #screen{
+            width: 95%;
+            height: 20%;
+            background: linear-gradient(cadetblue,lightsteelblue);
+            align-self: center;
+            border-radius: 30px;
+            border: 2px solid rgba(204, 204, 204, 0.5);
+            cursor: pointer;
+            position: relative;
+            font-size: 50px;
+            color: white;
+            font-weight: bold;
+            text-align: right;
+            padding: 5px;
+        }
+        #key-pad{
+            height: 70%;
+            width: 90%;
+            background: linear-gradient(lightgray,gray);
+            align-self: center;
+            border-radius: 30px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            align-items: center;
+            border: 2px solid rgba(204, 204, 204, 0.5);
+        }
+        .key{
+            height: 100px;
+            width: 100px;
+            background: linear-gradient(black,dimgray);
+            border-radius: 10px;
+            font-family: "Outfit", sans-serif;
+            font-size: 40px;
+            text-align: center;
+            transform: translateX(14px);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition-duration: 0.6s;
+            box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+            border: 1px solid rgba(204, 204, 204, 0.5);
+        }
+        .key:hover{
+            cursor: pointer;
+            background: linear-gradient(to left,black,dimgray);
+        }
+        #key-mul, #key-plus,#key-minus,#key-dot,#key-divide,#key-equal{
+            background: linear-gradient(darkmagenta,black);
+        }
+        #key-mul:hover, #key-plus:hover,#key-minus:hover,#key-dot:hover,#key-divide:hover,#key-equal:hover{
+            background: linear-gradient(to left,darkmagenta,black);
+        }
+        button{
+            width: 60px;
+            height: 30px;
+            border-radius: 10px;
+            border: 2px solid rgba(204, 204, 204, 0.5);
+            background: linear-gradient(darkmagenta,black);
+            color: white;
+            font-size: 15px;
+            transform: translateX(-10px) translateY(5px);
+        }
+        #cont-pad{
+            height: 50px;
+            width: 30%;
+            background: linear-gradient(white,dimgray);
+            position: absolute;
+            /*top: 120px;*/
+            top: 150px;
+            opacity: 0.4;
+            left: 200px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-evenly;
+            border-radius: 30px;
+            cursor: pointer;
+            transition-duration: 0.6s;
+        }
+        #cont-pad:hover{
+            cursor: pointer;
+            top: 120px;
+            opacity: 1;
+        }
+        #clear-btn, #reset-btn{
+            transform: translateX(1px);
+        }
+
+    </style>
+</head>
+<body>
+<section>
+    <input id="screen" readonly>
+        <div id="cont-pad">
+            <button onclick="clear()" id="clear-btn"><img src="../assets/images/back.png" alt="" width="20px"></button>
+            <button onclick="resetDisplay()" id="reset-btn"><img src="../assets/images/reset%20Background%20Removed.png" alt="" width="20px"></button></div>
+    <div id="key-pad">
+        <div onclick="appendDisplay('7')" id="key-7" class="key">7</div>
+        <div onclick="appendDisplay('8')" id="key-8" class="key">8</div>
+        <div onclick="appendDisplay('9')" id="key-9" class="key">9</div>
+        <div onclick="appendDisplay('+')" id="key-plus" class="key">+</div>
+        <div onclick="appendDisplay('4') "id="key-4" class="key">4</div>
+        <div onclick="appendDisplay('5')" id="key-5" class="key">5</div>
+        <div onclick="appendDisplay('6')" id="key-6" class="key">6</div>
+        <div onclick="appendDisplay('-')" id="key-minus" class="key">-</div>
+        <div onclick="appendDisplay('1')" id="key-1" class="key">1</div>
+        <div onclick="appendDisplay('2')" id="key-2" class="key">2</div>
+        <div onclick="appendDisplay('3')" id="key-3" class="key">3</div>
+        <div onclick="appendDisplay('/')" id="key-divide" class="key">/</div>
+        <div onclick="appendDisplay('0')" id="key-0" class="key">0</div>
+        <div onclick="appendDisplay('.')" id="key-dot" class="key">.</div>
+        <div onclick="calc()" id="key-equal" class="key">=</div>
+        <div onclick="appendDisplay('*')" id="key-mul" class="key">*</div>
+    </div>
+</section>
+
+<script>
+    function resetDisplay(){
+        display.value = "";
+    }
+
+    function clear(){
+        let values = display.value;
+        console.log(values);
+        display.value = values.slice(0, -1);
+    }
+
+    const display = document.getElementById('screen');
+
+    function appendDisplay(input){
+        display.value += input;
+    }
+
+    function calculate(){
+        display.value = eval(display.value);
+    }
+
+    function calc() {
+        const value = display.value;
+        let arr1 = [];
+        let arr2 = [];
+        let operatorFound = false;
+
+        for (let i = 0; i < value.length; i++) {
+            if (value[i] === "+" || value[i] === "-" || value[i] === "*" || value[i] === "/") {
+                operatorFound = true;
+
+                for (let j = i + 1; j < value.length; j++) {
+                    arr2.push(value[j]);
+                }
+                break;
+            }
+
+            if (!operatorFound) {
+                arr1.push(value[i]);
+            }
+        }
+
+        let num1 = Number(arr1.join(""));
+        let num2 = Number(arr2.join(""));
+
+        display.value = num1 + num2;
+    }
+
+    let key = document.getElementById("key-minus");
+
+    key.addEventListener('click', () => {
+        document.getElementById("screen").append(key.innerText);
+    })
+
+
+</script>
+</body>
+</html>
